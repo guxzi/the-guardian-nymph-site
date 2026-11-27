@@ -208,9 +208,9 @@ code { background: rgba(255,255,255,.08); padding: .1em .4em; border-radius: 5px
 }
 .deusa:hover::before { opacity: 1; }
 .runa { width: 72px; height: 72px; margin-bottom: 14px; fill: none; stroke: var(--cor); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round;
-  filter: drop-shadow(0 0 8px var(--cor)); stroke-dasharray: 100; stroke-dashoffset: 100; }
-.deusa.visivel .runa { animation: desenhar 1.4s .2s ease forwards; }
-.deusa:hover .runa { animation: desenhar 1s ease forwards; }
+  filter: drop-shadow(0 0 8px var(--cor)); stroke-dasharray: 100; stroke-dashoffset: 0; transition: stroke-dashoffset 1.4s .25s ease; }
+.deusa.revelar:not(.visivel) .runa { stroke-dashoffset: 100; }
+.deusa:hover .runa { animation: desenhar 1s ease; }
 @keyframes desenhar { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 .deusa h3 { margin-bottom: 2px; }
 .deusa-magia { color: var(--cor); font-weight: 800; font-size: .9rem; text-transform: uppercase; letter-spacing: .08em; margin: 0 0 10px; }
