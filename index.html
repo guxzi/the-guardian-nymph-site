@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Guardian Nymph</title>
+  <meta name="description" content="Jogo de defesa de vilarejo com mitologia grega: voe como a Ninfa guardiã, construa com a fé dos aldeões e feche os covis das criaturas. Download grátis para Windows.">
+  <meta property="og:title" content="The Guardian Nymph">
+  <meta property="og:description" content="Proteja o vilarejo com a ajuda das deusas. Download grátis para Windows.">
+  <meta property="og:image" content="img/vilarejo.jpg">
+  <link rel="icon" href="img/icone.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Nunito+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+
+<!-- ============ NAVEGAÇÃO ============ -->
+<header class="nav" id="topo">
+  <a class="nav-marca" href="#topo">
+    <img src="img/icone.png" alt="" width="36" height="36">
+    <span>The Guardian Nymph</span>
+  </a>
+  <button class="nav-botao" aria-label="Abrir menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <nav class="nav-links">
+    <a href="#jogo">O jogo</a>
+    <a href="#deusas">Deusas</a>
+    <a href="#criaturas">Criaturas</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#controles">Controles</a>
+    <a href="#jogar" class="nav-baixar">Baixar</a>
+  </nav>
+</header>
+
+<!-- ============ HERÓI ============ -->
+<section class="heroi">
+  <canvas class="estrelas" aria-hidden="true"></canvas>
+  <div class="heroi-conteudo">
+    <div class="heroi-texto">
+      <p class="kicker">Uma lenda do Olimpo · Defesa de vilarejo · Feito em Unity</p>
+      <h1>The Guardian<br><span>Nymph</span></h1>
+      <div class="meandro" aria-hidden="true"></div>
+      <p class="subtitulo">Proteja o vilarejo com a ajuda das deusas</p>
+      <p class="pitch">
+        Você é a Ninfa guardiã. Os aldeões rezam no templo e a fé deles ergue casas, muros e templos.
+        Quando a noite cai, as criaturas saem dos covis: voe, atire, desenhe as magias das deusas
+        e feche os quatro covis antes que o vilarejo caia.
+      </p>
+      <div class="heroi-acoes">
+        <a class="botao botao-ouro js-baixar" href="#" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+          Baixar para Windows
+        </a>
+        <a class="botao botao-vazado" href="#jogo">Conhecer o jogo</a>
+      </div>
+      <p class="heroi-nota"><span class="js-versao">v0.6</span> · um arquivo só, abre com dois cliques · grátis</p>
+      <ul class="numeros">
+        <li><strong>6</strong><span>deusas</span></li>
+        <li><strong>4</strong><span>criaturas</span></li>
+        <li><strong>4</strong><span>covis para fechar</span></li>
+        <li><strong>∞</strong><span>modo infinito</span></li>
+      </ul>
+    </div>
+    <div class="heroi-imagem">
+      <figure class="moldura">
+        <img src="img/vilarejo.jpg" alt="O vilarejo visto do alto: casas coloridas, ruas de pedra, a praça com o templo e os templos das deusas" width="1600" height="900">
+      </figure>
+      <img class="heroi-ninfa" src="img/ninfa-retrato.jpg" alt="A Ninfa guardiã voando" width="420" height="420">
+    </div>
+  </div>
+  <a class="rolar" href="#jogo" aria-label="Rolar para baixo"><span></span></a>
+</section>
+
+<!-- ============ O JOGO ============ -->
+<section class="secao secao-marmore" id="jogo">
+  <div class="largura">
+    <p class="rotulo">// o jogo</p>
+    <h2>Um vilarejo para proteger</h2>
+    <p class="intro">
+      Inspirado no modo de simulação dos clássicos de "deus e vilarejo", com tema de mitologia grega.
+      Cada partida passa por três momentos — e eles se repetem até você vencer.
+    </p>
+    <ol class="ciclo">
+      <li class="revelar">
+        <div class="ciclo-num">I</div>
+        <h3>Construa de dia</h3>
+        <p>Botão direito no chão abre o menu de obras. Casas abrigam mais aldeões, mais aldeões rezam mais, e mais
+          fé paga templos, muros e amuletos. A grade mostra onde dá para construir.</p>
+      </li>
+      <li class="revelar">
+        <div class="ciclo-num">II</div>
+        <h3>Defenda à noite</h3>
+        <p>As criaturas chegam em ondas, cada uma maior que a anterior. Voe com WASD, atire com Espaço e desenhe
+          com o mouse as runas das deusas para lançar magias.</p>
+      </li>
+      <li class="revelar">
+        <div class="ciclo-num">III</div>
+        <h3>Feche os covis</h3>
+        <p>Depois de algumas ondas um covil fica vulnerável — anel dourado, seta na tela e barra de vida.
+          Voe até ele e derrube-o. Feche os quatro para vencer.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ DESTAQUES ============ -->
+<section class="secao secao-noite destaques">
+  <div class="largura">
+    <article class="destaque revelar">
+      <div class="destaque-img"><img src="img/ninfa.jpg" alt="A Ninfa voando inclinada perto do templo" loading="lazy" width="1600" height="900"></div>
+      <div class="destaque-texto">
+        <p class="rotulo">// a guardiã</p>
+        <h3>Voar dá gosto</h3>
+        <p>A Ninfa acelera e freia com um pouco de inércia, inclina para a frente quando voa, deita nas curvas
+          e solta pó de fada quando passa rápido.</p>
+        <ul>
+          <li><b>Tiros</b> de luz contra criaturas e covis</li>
+          <li><b>Seis magias</b> desenhadas com o mouse</li>
+          <li><b>Orientar</b> o vilarejo segurando Q</li>
+        </ul>
+      </div>
+    </article>
+    <article class="destaque destaque-invertido revelar">
+      <div class="destaque-img"><img src="img/vilarejo-2.jpg" alt="Casas de telhados coloridos ao redor da praça do templo" loading="lazy" width="1600" height="900"></div>
+      <div class="destaque-texto">
+        <p class="rotulo">// o vilarejo</p>
+        <h3>Uma cidade que cresce sozinha</h3>
+        <p>Ruas de pedra em quarteirões, jardins na beira e casas de cores sorteadas. Os aldeões andam pelas
+          ruas no próprio ritmo, param para olhar em volta e conversam entre si.</p>
+        <ul>
+          <li><b>Casas em 3 níveis</b> que abrigam os aldeões nos ataques</li>
+          <li><b>Muros</b> e o <b>amuleto de Héstia</b> para segurar as criaturas</li>
+          <li><b>Bem-estar</b>: aldeão sem casa ou de luto reza menos</li>
+        </ul>
+      </div>
+    </article>
+    <article class="destaque revelar">
+      <div class="destaque-img"><img src="img/templo-atena.jpg" alt="Templo de Atena com a estátua da deusa na frente" loading="lazy" width="1600" height="900"></div>
+      <div class="destaque-texto">
+        <p class="rotulo">// os templos</p>
+        <h3>Cada deusa, uma bênção</h3>
+        <p>Construa o templo de uma deusa e ela libera a magia dela e oferece três bênçãos — você escolhe uma.
+          Depois, é só voltar ao templo e pedir mais.</p>
+        <ul>
+          <li><b>24 bênçãos</b> que valem pela partida inteira</li>
+          <li>Estátuas das deusas <b>modeladas pela equipe</b></li>
+        </ul>
+      </div>
+    </article>
+    <article class="destaque destaque-invertido revelar">
+      <div class="destaque-img"><img src="img/covil.jpg" alt="O ninho dos grifos vulnerável, cercado por um anel dourado" loading="lazy" width="1600" height="900"></div>
+      <div class="destaque-texto">
+        <p class="rotulo">// os covis</p>
+        <h3>Leve a luta até eles</h3>
+        <p>O ninho dos grifos, a caverna da Górgona e as cabanas do Minotauro e do Centauro despertam um a um.
+          Quando o anel dourado aparecer, é a sua chance.</p>
+        <ul>
+          <li><b>Um de cada vez</b>, na ordem em que despertaram</li>
+          <li>Atacado, o covil <b>solta defensores</b></li>
+          <li>Destruído, vira escombros e <b>dá fé e uma relíquia</b></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ DEUSAS ============ -->
+<section class="secao secao-ceu" id="deusas">
+  <div class="largura">
+    <p class="rotulo">// as deusas</p>
+    <h2>Desenhe a runa, lance a magia</h2>
+    <p class="intro">Segure o botão esquerdo e desenhe a forma da deusa. Cada magia é grátis e tem tempo de recarga —
+      mas só fica liberada quando o templo dela estiver pronto.</p>
+    <div class="deusas">
+      <article class="deusa revelar" style="--cor:#c9d8ff">
+        <svg class="runa" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="100" d="M66 18a34 34 0 1 0 0 64a26 26 0 1 1 0-64z"/></svg>
+        <h3>Ártemis</h3>
+        <p class="deusa-magia">Lua · flecha de luar</p>
+        <p>Uma chuva de luar cai sobre as criaturas numa área.</p>
+      </article>
+      <article class="deusa revelar" style="--cor:#ff8fc4">
+        <svg class="runa" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="100" d="M10 55c10-22 20-22 30 0s20 22 30 0 15-18 20-8"/></svg>
+        <h3>Afrodite</h3>
+        <p class="deusa-magia">Onda · maré rosa</p>
+        <p>Uma onda de energia rosa com um coração empurra tudo à frente.</p>
+      </article>
+      <article class="deusa revelar" style="--cor:#f1cf7a">
+        <svg class="runa" viewBox="0 0 100 100" aria-hidden="true"><circle pathLength="100" cx="50" cy="50" r="32"/></svg>
+        <h3>Atena</h3>
+        <p class="deusa-magia">Círculo · égide</p>
+        <p>Um escudo dourado protege as construções e os aldeões por um tempo.</p>
+      </article>
+      <article class="deusa revelar" style="--cor:#ffae5c">
+        <svg class="runa" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="100" d="M50 16 84 80H16z"/></svg>
+        <h3>Héstia</h3>
+        <p class="deusa-magia">Triângulo · fogo sagrado</p>
+        <p>O fogo do lar queima o caminho das criaturas.</p>
+      </article>
+      <article class="deusa revelar" style="--cor:#d9b3ff">
+        <svg class="runa" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="100" d="M16 78V28l17 26 17-30 17 30 17-26v50"/></svg>
+        <h3>Hera</h3>
+        <p class="deusa-magia">Coroa · família</p>
+        <p>O vilarejo cresce mais rápido: novos aldeões chegam antes.</p>
+      </article>
+      <article class="deusa revelar" style="--cor:#9fe3c8">
+        <svg class="runa" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="100" d="M18 22 50 80 82 22"/></svg>
+        <h3>Nike</h3>
+        <p class="deusa-magia">V · vitória alada</p>
+        <p>A Ninfa ganha um voo rápido para chegar onde precisa.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CRIATURAS ============ -->
+<section class="secao secao-sangue" id="criaturas">
+  <div class="largura">
+    <p class="rotulo">// as criaturas</p>
+    <h2>Quem vem do escuro</h2>
+    <p class="intro">Quatro criaturas, quatro jeitos de atacar. A cada cinco ondas um Minotauro colossal lidera o ataque.</p>
+    <div class="criaturas">
+      <article class="criatura revelar">
+        <img src="img/criatura-grifo.jpg" alt="Grifo" loading="lazy" width="800" height="600">
+        <div>
+          <h3>Grifo</h3>
+          <p>Voa por cima dos muros e agarra aldeões para levá-los embora.</p>
+          <p class="dica">Derrube-o a tiros para salvar o aldeão.</p>
+        </div>
+      </article>
+      <article class="criatura revelar">
+        <img src="img/criatura-gorgona.jpg" alt="Górgona" loading="lazy" width="800" height="600">
+        <div>
+          <h3>Górgona</h3>
+          <p>De longe, o olhar dela petrifica a Ninfa. De frente, ela quase não sente os golpes.</p>
+          <p class="dica">Chegue por trás.</p>
+        </div>
+      </article>
+      <article class="criatura revelar">
+        <img src="img/criatura-minotauro.jpg" alt="Minotauro" loading="lazy" width="800" height="600">
+        <div>
+          <h3>Minotauro</h3>
+          <p>Investe em linha reta e derruba muros pelo caminho.</p>
+          <p class="dica">Quando o chifre brilhar, saia da frente!</p>
+        </div>
+      </article>
+      <article class="criatura revelar">
+        <img src="img/criatura-centauro.jpg" alt="Centauro" loading="lazy" width="800" height="600">
+        <div>
+          <h3>Centauro</h3>
+          <p>Atira flechas de longe nos aldeões e nas casas.</p>
+          <p class="dica">Muros seguram as flechas.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section class="secao secao-noite" id="galeria">
+  <div class="largura">
+    <p class="rotulo">// galeria</p>
+    <h2>Capturas do jogo</h2>
+    <p class="intro">Tudo modelado no Blender e montado por código no Unity. Clique numa imagem para ampliar.</p>
+    <div class="galeria">
+      <button class="foto foto-larga" data-legenda="O vilarejo crescido, com os templos das deusas"><img src="img/vilarejo.jpg" alt="" loading="lazy"></button>
+      <button class="foto" data-legenda="A Ninfa passando pela praça do templo"><img src="img/ninfa-perto.jpg" alt="" loading="lazy"></button>
+      <button class="foto" data-legenda="Ruas de pedra, braseiros e aldeões"><img src="img/rua.jpg" alt="" loading="lazy"></button>
+      <button class="foto" data-legenda="A onda de Afrodite empurrando as criaturas"><img src="img/magia.jpg" alt="" loading="lazy"></button>
+      <button class="foto" data-legenda="Tutorial em cenas: o grifo"><img src="img/tutorial-grifo.jpg" alt="" loading="lazy"></button>
+      <button class="foto foto-larga" data-legenda="Tutorial em cenas: se o vilarejo cair…"><img src="img/tutorial-queda.jpg" alt="" loading="lazy"></button>
+      <button class="foto" data-legenda="Uma onda chegando ao vilarejo"><img src="img/onda.jpg" alt="" loading="lazy"></button>
+      <button class="foto" data-legenda="O menu principal"><img src="img/menu.jpg" alt="" loading="lazy"></button>
+      <button class="foto" data-legenda="Templo de Atena com a estátua da deusa"><img src="img/templo-atena.jpg" alt="" loading="lazy"></button>
+      <button class="foto" data-legenda="O ninho dos grifos vulnerável"><img src="img/covil.jpg" alt="" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIFICULDADES ============ -->
+<section class="secao secao-marmore" id="dificuldades">
+  <div class="largura">
+    <p class="rotulo">// dificuldades</p>
+    <h2>Escolha o seu desafio</h2>
+    <div class="niveis">
+      <article class="nivel revelar"><h3>Fácil</h3><p class="nivel-destaque">1 covil vulnerável a cada onda</p><p>Ondas a cada 40 s, 80 de fé para começar e criaturas mais fracas.</p></article>
+      <article class="nivel revelar"><h3>Normal</h3><p class="nivel-destaque">1 covil a cada 2 ondas</p><p>Ondas a cada 32 s e 60 de fé. O jogo como foi pensado.</p></article>
+      <article class="nivel revelar"><h3>Difícil</h3><p class="nivel-destaque">covis com mais vida</p><p>Ondas a cada 26 s, 50 de fé, criaturas mais fortes e ondas maiores.</p></article>
+      <article class="nivel nivel-infinito revelar"><h3>Infinito</h3><p class="nivel-destaque">sem vitória, só recorde</p><p>As ondas ficam cada vez mais rápidas e fortes. Até onde a Ninfa aguenta?</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO JOGAR ============ -->
+<section class="secao secao-noite" id="jogar">
+  <div class="largura">
+    <p class="rotulo">// baixar e jogar</p>
+    <h2>Três passos até o Olimpo</h2>
+    <ol class="passos">
+      <li class="revelar">
+        <h3>Baixe o jogo</h3>
+        <p>Um arquivo só, <b>TheGuardianNymph.exe</b> (<span class="js-tamanho">cerca de 47 MB</span>). Não precisa instalar.</p>
+        <a class="botao botao-ouro js-baixar" href="#" download>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
+          Baixar para Windows
+        </a>
+      </li>
+      <li class="revelar">
+        <h3>Abra com dois cliques</h3>
+        <p>Se aparecer <i>"O Windows protegeu o computador"</i>, clique em <b>Mais informações</b> e depois
+          <b>Executar assim mesmo</b> — o aviso aparece porque o arquivo não tem assinatura digital paga.</p>
+      </li>
+      <li class="revelar">
+        <h3>Jogue!</h3>
+        <p>Na primeira vez o jogo se prepara por alguns segundos (com barra de progresso). Depois abre direto.
+          O tutorial em cenas passa na primeira partida — segure <kbd>Esc</kbd> para pular.</p>
+      </li>
+    </ol>
+    <p class="requisitos"><b>Precisa de:</b> Windows 10 ou 11 de 64 bits e uma placa de vídeo com DirectX 11 ou 12.
+      Não precisa de internet para jogar. Prefere a pasta inteira? Baixe o <a class="js-zip" href="#">.zip na página de versões</a>.</p>
+  </div>
+</section>
+
+<!-- ============ CONTROLES ============ -->
+<section class="secao secao-marmore" id="controles">
+  <div class="largura">
+    <p class="rotulo">// controles</p>
+    <h2>Na ponta dos dedos</h2>
+    <div class="controles">
+      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>voar</span></div>
+      <div><kbd>Espaço</kbd><kbd>J</kbd><span>atirar</span></div>
+      <div><kbd class="mouse">botão direito</kbd><span>menu de construção</span></div>
+      <div><kbd class="mouse">botão esquerdo</kbd><span>desenhar a runa de uma magia</span></div>
+      <div><kbd>Q</kbd><span>segurar para orientar onde o vilarejo cresce</span></div>
+      <div><kbd class="mouse">roda</kbd><span>zoom</span></div>
+      <div><kbd>N</kbd><span>chamar a próxima onda agora (dá fé)</span></div>
+      <div><kbd>Tab</kbd><span>comandos</span></div>
+      <div><kbd>Esc</kbd><span>pausar · segurar pula o tutorial</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DÚVIDAS ============ -->
+<section class="secao secao-noite" id="duvidas">
+  <div class="largura largura-estreita">
+    <p class="rotulo">// dúvidas</p>
+    <h2>Perguntas frequentes</h2>
+    <details>
+      <summary>O Windows bloqueou o arquivo. É seguro?</summary>
+      <p>O aviso do SmartScreen aparece em qualquer programa sem certificado digital (que é pago). O jogo é um
+        projeto da faculdade; clique em <b>Mais informações → Executar assim mesmo</b>.</p>
+    </details>
+    <details>
+      <summary>Funciona no Mac ou no Linux?</summary>
+      <p>Por enquanto só no Windows de 64 bits.</p>
+    </details>
+    <details>
+      <summary>Onde o jogo fica guardado? Como desinstalo?</summary>
+      <p>O .exe prepara o jogo em <code>%LOCALAPPDATA%\TheGuardianNymph</code>. Para remover, apague essa pasta e o
+        .exe que você baixou. Uma versão nova substitui a anterior sozinha.</p>
+    </details>
+    <details>
+      <summary>Como eu ganho?</summary>
+      <p>Feche os quatro covis das criaturas. Depois de algumas ondas o próximo covil fica vulnerável (anel dourado
+        no chão e seta na borda da tela): voe até ele e destrua-o com os tiros. Os aldeões também podem selar covis
+        com a estátua de Nike quando o vilarejo chega perto.</p>
+    </details>
+    <details>
+      <summary>E como eu perco?</summary>
+      <p>Se o templo cair, se a fé acabar ou se a Ninfa cair.</p>
+    </details>
+    <details>
+      <summary>Dá para ver o tutorial de novo?</summary>
+      <p>Sim: no menu principal, botão <b>Tutorial em cenas</b>.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ EQUIPE ============ -->
+<section class="secao secao-ceu equipe">
+  <div class="largura">
+    <p class="rotulo">// quem fez</p>
+    <h2>Feito por cinco mortais</h2>
+    <p class="intro">Projeto da disciplina de Computação Gráfica da UNIFAL-MG. Modelos e animações no Blender, jogo em Unity 6 (URP).</p>
+    <ul class="pessoas">
+      <li><span class="inicial">G</span>Gabriela</li>
+      <li><span class="inicial">G</span>Gustavo</li>
+      <li><span class="inicial">I</span>Isabela</li>
+      <li><span class="inicial">L</span>Letícia</li>
+      <li><span class="inicial">L</span>Luigi</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="largura">
+    <a class="nav-marca" href="#topo"><img src="img/icone.png" alt="" width="32" height="32"><span>The Guardian Nymph</span></a>
+    <p>Projeto acadêmico sem fins lucrativos · UNIFAL-MG · <span class="js-ano">2026</span></p>
+    <p class="rodape-links"><a class="js-versoes" href="#">Todas as versões</a> · <a href="#topo">Voltar ao topo ↑</a></p>
+  </div>
+</footer>
+
+<!-- lightbox da galeria -->
+<div class="lightbox" hidden>
+  <button class="lb-fechar" aria-label="Fechar">✕</button>
+  <button class="lb-anterior" aria-label="Anterior">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-proxima" aria-label="Próxima">›</button>
+</div>
+
+<script src="js/site.js"></script>
+</body>
+</html>
